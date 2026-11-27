@@ -726,11 +726,6 @@ function ProductDetails() {
                                         <h3 className="product-title text-left titleColor custom-auto-height" style={{ fontSize: '25px' }}>{productData?.name}</h3>
                                     </div> */}
                                     <h1 className="entry-title text-left">{productData?.name}</h1>
-                                    <div className="mt-2 productDetailBrandLabel mb-2">
-                                        Brands:  <a className="" href={`/shop?name=brand&id=${productData.brand_id}`}>
-                                            {productData?.brand}
-                                        </a>
-                                    </div>
                                     <div style={{ borderTop: '1px solid #eee', width: '100%', display: 'flex' }}>
                                         <div className="mt-2 mb-3">
                                             <span className="product_price priceLabelColor"> ${selectedProductsVarints ? getEffectivePrice(selectedProductsVarints?.sell_price, selectedProductsVarints?.originalPrice) : getEffectivePrice(productData?.sell_price, productData?.price)} </span>
@@ -923,19 +918,6 @@ function ProductDetails() {
 
 
                                     </div>
-                                    <div className="mt-4 brandLabel">
-                                        <label style={{ minWidth: '100px', display: 'inline-flex' }}>SKU:</label> <span className="ml-2">{selectedProductsVarints ? selectedProductsVarints?.sku : productData?.sku}</span>
-                                    </div>
-                                    <div className="mt-3 brandLabel">
-                                        <label style={{ minWidth: '100px', display: 'inline-flex' }}>Category:</label> <span className="ml-2">{categoryName ? categoryName : "Category Not Found"}</span>
-                                    </div>
-                                    {tag?.length > 0 &&
-                                        <div className="product-tags-container mt-3 brandLabel">
-                                            <label style={{ minWidth: '100px', display: 'inline-flex' }}>Tags:</label>
-                                            <ProductTags tags={tag} />
-                                        </div>
-                                    }
-
                                 </div>
                             </div>
                         </div>
