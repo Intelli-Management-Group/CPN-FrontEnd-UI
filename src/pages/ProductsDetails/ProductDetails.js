@@ -27,6 +27,7 @@ import Header from "../../components/HeaderComponents/HeaderComponents";
 import ButtonComponent from "../../components/ButtonComponents/ButtonComponents";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleCheck } from "@fortawesome/free-solid-svg-icons";
+import bcOrchardBanner from "../../assets/images/bc-orchard-banner.jpeg";
 
 
 const useSlidesToShow = () => {
@@ -626,6 +627,11 @@ function ProductDetails() {
     return (
         <>
             <Header />
+            <img
+                src={bcOrchardBanner}
+                alt="BC Orchard Coconut Water"
+                style={{ width: '100%', height: 'auto', display: 'block' }}
+            />
             <Modal className={'ProductImageHeader'} show={show} fullscreen={true} onHide={() => setShow(false)}>
                 {/*<Modal.Header className="custom-modal-header">*/}
                 {/*    <Modal.Title>Product Image</Modal.Title>*/}
@@ -638,25 +644,6 @@ function ProductDetails() {
                     <div className="container">
                         <div className="row">
                             <div className="col">
-                                <div className="breadcrumbs d-flex flex-row align-items-center mt-0 mb-0">
-                                    <ul className="mb-0">
-                                        <li>
-                                            <a href="/">Home</a>
-                                        </li>
-                                        <li>
-                                            <a href={`/shop?name=brand&id=${productData.brand_id}`}>
-                                                <i className="fa fa-angle-right" aria-hidden="true"></i>
-                                                {productData?.brand}
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href={`/products-details/${productData?.id}`}>
-                                                <i className="fa fa-angle-right" aria-hidden="true"></i>
-                                                {truncateString(productData?.name, 70)}
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
                             </div>
                         </div>
                     </div>
