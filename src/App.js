@@ -86,7 +86,10 @@ function App() {
     <div className='pagebox'>
       <Router>
         <Routes>
-          <Route path="/" element={<WithNavbar component={HomeScreen} />} />
+          <Route
+            path="/"
+            element={<Navigate to="/products-details/1" replace />}
+          />
           <Route path="/Shop" element={<WithNavbar component={ShopScreen} />} />
           <Route path="/search" element={<WithNavbar component={SearchResults} />} />
           <Route path="/products-details/:id" element={<WithNavbar component={ProductDetails} />} />
