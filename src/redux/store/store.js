@@ -1,6 +1,6 @@
 import { applyMiddleware, createStore } from "redux";
 import { createLogger } from "redux-logger";
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import { composeWithDevTools } from '@redux-devtools/extension'
 import { rootReducer } from '../reducer'
 import { persistStore, persistReducer } from "redux-persist";
