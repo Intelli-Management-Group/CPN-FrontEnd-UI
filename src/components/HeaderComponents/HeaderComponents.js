@@ -26,7 +26,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBagShopping, faChevronDown, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { faUser } from '@fortawesome/free-solid-svg-icons/faUser';
 import MegaMenu from '../MegaMenuComponents/MegaMenuComponents';
-
+import coconutWaterHeader from "../../assets/images/bc-orchard-banner.jpeg";
 
 const StyledHeader = styled.header`
     background-color: #fff;
@@ -538,178 +538,42 @@ function Header() {
   return (
     <>
       <div ref={headerRef}>
-        <header
-          /* Scrolling Header Commentd & header-fixed in animation commented */
-          className={`header-visible`}
-        >
-          {/* Header Start */}
-          <div className='secondaryBG' >
-            <nav className={`header-content-top bottomHeaderBG container pt-1 pb-1`} >
-              <div className="left-content">
-                <div className="menuToggleBtn mobileMenu icon" onClick={handleToggleOpen}>
-                        <i className="fa fa-bars" aria-hidden="true"></i>
-                </div>
-                
-                <Link to="/">
-                  <img className="my-1 ml-2" src={WhiteLogo} alt="no-result" width="200" />
-                </Link>
-
-                <NavMenu >
-                  <li style={{ paddingLeft: 15, paddingRight: 15 }} className='mt-2'>
-                    <Link to={"#"} className={`nav-menu-list text-white `} onClick={''}>
-                      Best Seller
-                    </Link>
-                  </li>
-                  <li
-                    style={{ paddingLeft: 15, paddingRight: 15 }}
-                    onMouseEnter={() => handleMouseEnter('shop')}
-                    onMouseLeave={() => handleMouseLeave('shop')}
-                    className='mt-2'
-                  >
-                    <Link
-                      to="/Shop"
-                      className={`nav-menu-list text-white`}
-                      onClick={() => handleMegamuToggleOpen('shop')}
-                    >
-                      Shop
-                    </Link>
-                    <MegaMenu isOpen={isMegaMenuOpen.shop} data={CategoriesListData} type="category" />
-                  </li>
-                  <li
-                    style={{ paddingLeft: 15, paddingRight: 15 }}
-                    onMouseEnter={() => handleMouseEnter('brand')}
-                    onMouseLeave={() => handleMouseLeave('brand')}
-                    className='mt-2'
-                  >
-                    <Link
-                      to="#"
-                      className={`nav-menu-list text-white`}
-                      onClick={() => handleMegamuToggleOpen('brand')}
-                    >
-                      Brands
-                    </Link>
-                    {/* <MegaMenu isOpen={isMegaMenuOpen.brand} data={BrandListData} type="brand" /> */}
-                  </li>
-
-                </NavMenu>
-              </div>
+        <header className="header-visible">
+          <div className="secondaryBG">
+            <nav className="header-content-top bottomHeaderBG container pt-1 pb-1">
+              <div className="left-content" />
 
               <div className="right-content">
-                <div className='parent-container ml-2 hide-div search-container-width'
-                  style={{ border: '1px solid #FFFFFF', borderRadius: 15, width: 'auto' }}>
-                  <div className="search-container position-relative">
-                    <input
-                      type="text"
-                      placeholder="Search Products..."
-                      className="search-input text-white"
-                      style={{ marginLeft: 10 }}
-                      value={searchInputText}
-                      onChange={handleInputChange}
-                      onClick={handleSearchInputClick}
-                    />
-                    <div
-                      className={`clear-search-icon  ${searchInputText ? 'enabled' : 'disabled'}`}
-                      onClick={searchInputText ? clearSearchText : null}
-                      style={{ color: searchInputText ? '#000' : '#ccc', padding: '8px' }}
-                    >
-                      {searchInputText ? (
-                        <i className={`fas fa-times-circle ${searchInputText ? 'pointer-on-hover text-white' : ''}`}></i>
-                      ) : (
-                        <span style={{ visibility: 'hidden' }}>
-                          <i className="fas fa-times-circle"></i>
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="search-icon">
-                      <i
-                        className={`fas fa-search ${searchResults && Object.keys(searchResults).length && searchResultsShow ? 'pointer-on-hover  text-white' : ''}`}
-                        onClick={searchResults && Object.keys(searchResults).length ? () => handleResultClick(Object.keys(searchResults)[0]) : null}
-                      ></i>
-                    </div>
-
-                    {searchResults && searchResultsShow && (
-                      <div className="search-results mt-1 position-absolute" ref={searchResultRef} style={{ top: '100%', left: 0, zIndex: 999, backgroundColor: '#fff', borderRadius: '5px', boxShadow: '0px 8px 16px 0px rgba(0,0,0,0.2)', maxHeight: '300px', overflowY: 'auto', width: '100%' }}>
-                        <ul className="list-group">
-                          {Object.keys(searchResults).map((result, index) => {
-                            // console.log(result, "res");
-                            return (
-                              <li key={index} className="text-left text-black p-2 pointer-on-hover" style={{}} onClick={() => handleResultClick(result)}>
-                                <span className='ml-1'><i className="fas fa-search"></i></span>
-
-                                <span className='ml-2'>{result}  <span className=''>{`(${searchResults[result]})`} </span> </span>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <Offcanvas show={show} onHide={handleClose} className="d-lg-none">
-                  <Offcanvas.Header closeButton>
-                    <Offcanvas.Title>Search Products</Offcanvas.Title>
-                  </Offcanvas.Header>
-                  <Offcanvas.Body className='d-flex flex-column justify-content-top'>
-                    <div className='w-100 position-relative'>
-                      <input
-                        ref={inputRef}
-                        type="text"
-                        className="form-control custom-search-input"
-                        placeholder="Search products"
-                        value={searchInputText}
-                        onChange={handleInputChange}
-                      />
-                      {searchResults && (
-                        <div className="search-results mt-1 position-absolute" style={{ top: '100%', left: 0, zIndex: 999, backgroundColor: '#fff', borderRadius: '5px', boxShadow: '0px 8px 16px 0px rgba(0,0,0,0.2)', maxHeight: '300px', overflowY: 'auto', width: '100%' }}>
-                          <ul className="list-group">
-                            {Object.keys(searchResults).map((result, index) => {
-                              // console.log(result, "res");
-                              return (
-                                <li key={index} className="text-left text-black p-2" style={{}} onClick={() => handleResultClick(result)}>
-                                  <span className='ml-1'><i className="fas fa-search"></i></span>
-                                  {/* : {searchResults[result]} */}
-                                  <span className='ml-2'>{result} <span className=''>{`(${searchResults[result]})`} </span></span>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </div>
-                      )}
-                    </div>
-                  </Offcanvas.Body>
-                </Offcanvas>
-
                 <div className="icons-container">
-
-                  {/* Mobile Search Icon */}
-                  <div className="d-inline-flex align-items-center">
-                    <React.Fragment>
-                      <div className="search-icon hideSearch" onClick={handleShow}>
-                        <i className="fas fa-search"></i>
-                      </div>
-                    </React.Fragment>
-                  </div>
-
-                  {/* Cart Icon */}
-                  <div className="icon" style={{display: 'inline-grid'}} onClick={() => handleNavigation('cart')}>
-                    <ImageComponent src={cartsIcon} alt={"Cart"} classAtribute={`fs-6 ${cartItems.length > 0 ? '' : 'cartsHeight'}`} />
-                    {cartItems.length !== undefined && cartItems.length > 0 && (
+                  <div className="icon" style={{ display: 'inline-grid' }} onClick={() => handleNavigation('cart')}>
+                    <ImageComponent
+                      src={cartsIcon}
+                      alt="Cart"
+                      classAtribute={`fs-6 ${cartItems.length > 0 ? '' : 'cartsHeight'}`}
+                    />
+                    {cartItems.length > 0 && (
                       <span id="checkout_items" className="checkout_items">
                         {cartItems.reduce((total, item) => total + JSON.parse(item.purchaseQty), 0)}
-                        {/* {cartItems.length} */}
                       </span>
                     )}
                   </div>
-                  
-                  {/* User Icon */}
-                  <div className="nav-menu-list icon hide-div displyHide" onClick={() => setIsOpen(!isOpen)} ref={dropdownRef} style={{ position: 'relative' }}>
-                    <ImageComponent src={account} alt={"User"} classAtribute={`fs-6`} />
+
+                  <div
+                    className="nav-menu-list icon hide-div displyHide"
+                    onClick={() => setIsOpen(!isOpen)}
+                    ref={dropdownRef}
+                    style={{ position: 'relative' }}
+                  >
+                    <ImageComponent src={account} alt="User" classAtribute="fs-6" />
                     {isOpen && (
-                      <div className="dropdown-content" style={{ position: 'absolute', right: 0, top: '100%', zIndex: 2, backgroundColor: '#fff', }}>
+                      <div
+                        className="dropdown-content"
+                        style={{ position: 'absolute', right: 0, top: '100%', zIndex: 2, backgroundColor: '#fff' }}
+                      >
                         {AuthData === undefined && GuestData === undefined ? (
-                          <Link to="/login" onClick={() => dispatch(setUserShowGuestOrNot(true))}>Login/Signup</Link>
+                          <Link to="/login" onClick={() => dispatch(setUserShowGuestOrNot(true))}>
+                            Login/Signup
+                          </Link>
                         ) : (
                           <>
                             {AuthData ? (
@@ -717,7 +581,9 @@ function Header() {
                             ) : (
                               <span className="disabled-link">My Account</span>
                             )}
-                            <div onClick={logout} style={{color: '#333', cursor: 'pointer'}}>Logout</div>
+                            <div onClick={logout} style={{ color: '#333', cursor: 'pointer' }}>
+                              Logout
+                            </div>
                           </>
                         )}
                       </div>
@@ -727,81 +593,7 @@ function Header() {
               </div>
             </nav>
           </div>
-          {/* Bottom Header Close */}
         </header>
-
-
-        <Offcanvas show={isToggleOpen} onHide={() => setIsToggleOpen(false)} className="">
-          <Offcanvas.Header closeButton>
-            <Offcanvas.Title>
-              <span className='mx-2'>
-                <FontAwesomeIcon
-                  icon={faUser}
-                  fontSize={18}
-                  className='mr-3'
-                />
-              
-                {AuthData === undefined && GuestData === undefined ? (
-                  <Link to="/login" onClick={() => dispatch(setUserShowGuestOrNot(true))}>Login/Signup</Link>
-                ) : (
-                  <>
-                    {AuthData ? (
-                      <Link to="/my-account" className='mr-3'>My Account</Link>
-                    ) : (
-                      <span className="disabled-link">My Account</span>
-                    )}
-                    <span onClick={logout} style={{color: '#333', cursor: 'pointer'}}>Logout</span>
-                  </>
-                )}
-                </span>
-              </Offcanvas.Title>
-          </Offcanvas.Header>
-          <Offcanvas.Body className='d-flex flex-column justify-content-top'>
-            <ul className="d-block w-100 pl-0">
-              <div className='d-flex w-100 p-2 mt-2' key={index}>
-                <div>
-                  <span
-                    className="pointer-on-hover"
-                    onClick={() => navigate(`/shop`)}
-                  >
-                    Shop
-                  </span>
-                </div>
-              </div>
-              {renderCategories(CategoriesListData)}
-              <hr />
-              <div className='d-flex w-100 p-2 mt-2' onClick={handleAtoZToggle}>
-                <div>
-                  <span className="pointer-on-hover">{"A to Z Brands"}</span>
-                </div>
-                <div className='ms-auto'>
-                  <FontAwesomeIcon
-                    icon={isAtoZOpen ? faChevronDown : faChevronRight}
-                    fontSize={18}
-                  />
-                </div>
-              </div>
-              {isAtoZOpen && (
-                <ul className="d-block w-100 pl-0 mb-5">
-                  {BrandListData.map((brand, index) => (
-                    <div className='d-flex w-100 p-2 mt-2' key={index}>
-                      <div>
-                        <span
-                          className="pointer-on-hover"
-                          onClick={() => navigate(`/shop?name=brand&id=${brand?.id}`)}
-                        >
-                          {brand?.name}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </ul>
-              )}
-            </ul>
-          </Offcanvas.Body>
-        </Offcanvas>
-
-
       </div>
       <Toast />
     </>

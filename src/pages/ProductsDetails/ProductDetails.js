@@ -15,7 +15,6 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Toast, notifySuccess, notifyError } from '../../components/ToastComponents/ToastComponents';
 import { isOnSale, getEffectivePrice } from '../../helpers/PriceHelper';
-import FooterComponents from "../../components/FooterComponents/FooterComponents";
 import AtrributeServices from "../../services/attributeServices";
 import { Tabs, Tab, Row, Col, Container } from 'react-bootstrap';
 import Loading from "../../components/LoadingComponents/LoadingComponents";
@@ -987,7 +986,7 @@ function ProductDetails() {
                     </div>
                 )}
 
-                <div className="product-list-container marginTopBottom">
+                {/* <div className="product-list-container marginTopBottom">
                     <div className="row">
                         <div className="col-12 col-md-12 col-lg-12">
                             <div className="d-flex align-items-center">
@@ -1055,10 +1054,7 @@ function ProductDetails() {
                             )
                         )}
                     </div>
-                </div>
-                <div className='pb-2'>
-                    <FooterComponents />
-                </div>
+                </div> */}
             </div>
 
         </>
