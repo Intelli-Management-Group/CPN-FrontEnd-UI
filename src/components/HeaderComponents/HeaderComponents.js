@@ -60,12 +60,13 @@ function Header() {
           backgroundColor: '#4f95f7',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'flex-end',
+          justifyContent: 'space-between',
           padding: '0 32px',
           position: 'relative',
           zIndex: 200
         }}
       >
+      <span onClick={() => navigate('/')} style={{ color: '#fff', fontSize: 18, fontWeight: 500, cursor: 'pointer' }}>Home</span>
       <div className="icons-container" style={{ display: 'flex', alignItems: 'center', gap: 32, marginLeft: 0 }}>
         <div
           className="icon"
