@@ -3,7 +3,6 @@ import Header from "../../components/HeaderComponents/HeaderComponents";
 import InputComponent from "../../components/InputComponents/InputComponents";
 import ButtonComponent from "../../components/ButtonComponents/ButtonComponents";
 import { Container, Row, Col } from 'react-bootstrap';
-import FooterComponents from "../../components/FooterComponents/FooterComponents";
 
 const CreateNewPassword = () => {
     const [confirmNewPassword, setConfirmNewPassword] = useState({
@@ -78,9 +77,6 @@ const CreateNewPassword = () => {
                         </form>
                     </Col>
                 </Row>
-                <div className='pb-2'>
-                    <FooterComponents />
-                </div>
             </Container>
         </>
     );

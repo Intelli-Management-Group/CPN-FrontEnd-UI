@@ -3518,11 +3518,11 @@ input:-webkit-autofill:active {
 }
 
 .thumbnail-image img {
-  max-width: 98px;
+  width: auto;
   height: auto;
-  max-height: 98px;
-  height: 98px;
-  width: 98px;
+  max-width: 98px;
+  max-height: 120px;
+  object-fit: contain;
 }
 
 

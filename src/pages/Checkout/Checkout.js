@@ -23,7 +23,6 @@ import { loadStripe } from '@stripe/stripe-js';
 import StripeDetails from "./StripeDetails";
 import axios from 'axios';
 import SpinnerLoading from '../../components/SpinnerComponents/SpinnerLoader';
-import FooterComponents from "../../components/FooterComponents/FooterComponents";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
 import { faCheck, faGift, faTimes, faXmark } from '@fortawesome/free-solid-svg-icons';
@@ -1957,9 +1956,6 @@ const CheckoutPage = () => {
                         </div>
                     </div>
                 </div >
-                <div className='pb-2'>
-                    <FooterComponents />
-                </div>
             </div >
         </>
 

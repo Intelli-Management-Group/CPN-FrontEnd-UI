@@ -6,7 +6,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { setGuestUser, setUserData, setUserToken } from '../../redux/action/auth-action';
 import { Toast, notifySuccess, notifyError } from '../../components/ToastComponents/ToastComponents';
 import Cookies from 'js-cookie';
-import FooterComponents from '../../components/FooterComponents/FooterComponents';
 import SpinnerLoading from '../../components/SpinnerComponents/SpinnerLoader';
 import Loading from '../../components/LoadingComponents/LoadingComponents';
 import Header from "../../components/HeaderComponents/HeaderComponents";
@@ -545,9 +544,6 @@ const LoginScreen = ({ onLogin }) => {
               </div>
 
             </div>
-          <div className='pb-2'>
-            <FooterComponents />
-          </div>
         </div>
       </React.Fragment>
 

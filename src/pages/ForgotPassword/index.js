@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import Header from "../../components/HeaderComponents/HeaderComponents";
-import FooterComponents from "../../components/FooterComponents/FooterComponents";
 import InputComponent from "../../components/InputComponents/InputComponents";
 import ButtonComponent from "../../components/ButtonComponents/ButtonComponents";
 import AuthServices from "../../services/AuthServices";
@@ -76,7 +75,6 @@ const ForgotPassword = () => {
                     </div>
                 </div>
                 <div className='pb-2'>
-                    <FooterComponents />
                 </div>
             </div>
         </>

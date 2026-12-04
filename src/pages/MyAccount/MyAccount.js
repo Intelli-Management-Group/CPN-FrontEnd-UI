@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import SpinnerLoading from '../../components/SpinnerComponents/SpinnerLoader';
-import FooterComponents from '../../components/FooterComponents/FooterComponents';
 import { useDispatch, useSelector } from 'react-redux';
 import Dashboard from '../../components/MyAccountComponents/DashboardComponents';
 import Order from '../../components/MyAccountComponents/OrderComponents';
@@ -205,9 +204,6 @@ const MyAccount = () => {
                             {renderContent()}
                         </div>
                     </div>
-                </div>
-                <div className='pb-2'>
-                    <FooterComponents />
                 </div>
             </div>
         </React.Fragment>

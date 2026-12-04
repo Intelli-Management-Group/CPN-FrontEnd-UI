@@ -1,24 +1,17 @@
 import React, { useEffect, useRef, useState } from "react";
-import { json, useLocation } from "react-router-dom";
-import ProductTags from "../../components/ProductTagsComponents/ProductTagsComponents";
-import RatingComponents from "../../components/RatingComponents/RatingComponents";
+import { useParams } from "react-router-dom";
 import ImageComponent from "../../components/ImageComponents/ImageComponents";
-// import Magnifier from 'react-image-magnify';
 import ProductServices from "../../services/ProductServices";
 import { useDispatch, useSelector } from "react-redux";
-// import ReactImageZoom from 'react-image-zoom';
-import { setProductDetails } from '../../redux/action/action';
 import { addtoCartItems, updateCartItems } from "../../redux/action/cart-action"
 import Slider from 'react-slick';
-import ReactImageMagnify from 'react-image-magnify';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Toast, notifySuccess, notifyError } from '../../components/ToastComponents/ToastComponents';
 import { isOnSale, getEffectivePrice } from '../../helpers/PriceHelper';
 import AtrributeServices from "../../services/attributeServices";
-import { Tabs, Tab, Row, Col, Container } from 'react-bootstrap';
+import { Tabs, Tab, Container } from 'react-bootstrap';
 import Loading from "../../components/LoadingComponents/LoadingComponents";
-import { useNavigate } from 'react-router-dom';
 import SpinnerLoading from "../../components/SpinnerComponents/SpinnerLoader";
 import MetaTitle from "../../components/HelmetComponent/MetaTitle";
 import { gsap } from 'gsap';
@@ -30,66 +23,22 @@ import { faCircleCheck } from "@fortawesome/free-solid-svg-icons";
 import bcOrchardBanner from "../../assets/images/bc-orchard-banner.jpeg";
 
 
-const useSlidesToShow = () => {
-    const [slidesToShow, setSlidesToShow] = useState(1);
-
-    const updateSlidesToShow = () => {
-        const width = window.innerWidth;
-        if (width >= 1680) {
-            setSlidesToShow(4);
-        }
-        else if (width >= 1440) {
-            setSlidesToShow(4);
-        }
-        else if (width >= 992) {
-            setSlidesToShow(3);
-        } else if (width >= 768) {
-            setSlidesToShow(2);
-        } else if (width >= 576) {
-            setSlidesToShow(1);
-        } else {
-            setSlidesToShow(1);
-        }
-    };
-
-    useEffect(() => {
-        updateSlidesToShow();
-        window.addEventListener('resize', updateSlidesToShow);
-        return () => {
-            window.removeEventListener('resize', updateSlidesToShow);
-        };
-    }, []);
-
-    return slidesToShow;
-};
-
 function ProductDetails() {
     const dispatch = useDispatch();
-    const location = useLocation();
+    const { id: productId } = useParams();
     const cartItems = useSelector(state => state.CartReducer.cartItems);
-    const categoryList = useSelector(state => state.CategoryReducer.categoryListData);
     const [loading, setLoading] = useState(true);
-    const [categoryName, setCategoryName] = useState()
     const [productData, setProductData] = useState()
-    const [productID, setProductID] = useState(location?.state?.id)
     const [quantity, setQuantity] = useState(1);
     const [selectedImage, setSelectedImage] = useState();
-    const [selectedTab, setSelectedTab] = useState('description');
     const [activeKey, setActiveKey] = useState('description');
-    const tabNames = ['description', 'review', 'shipping'];
-    const [tag, setTag] = useState([]);
     const [productsVariants, setProductsVariants] = useState([])
     const [attributes, setAttributes] = useState([])
     const [selectedOption, setSelectedOption] = useState();
     const [selectedAttributesOptions, setSelectedAttributesOptions] = useState([])
     const [chooseVariants, setChooseVariants] = useState()
     const [selectedProductsVarints, setSelectedProductVarints] = useState()
-    const [startIndex, setStartIndex] = useState(0);
-    const [slideDirection, setSlideDirection] = useState('none');
-    const [relatedProduct, setRelatedProduct] = useState()
-    const [relatedProductLoader, setRelatedProductLoader] = useState(false)
     const [show, setShow] = useState(false);
-    const navigate = useNavigate();
     const tabContentRef = useRef(null);
     const modalRef = useRef(null);
 
@@ -120,60 +69,13 @@ function ProductDetails() {
         };
     }, [show, setShow]);
 
-    const relatedProductSlidesToShow = Math.min(relatedProduct?.length, useSlidesToShow());
-
-    const pathURL = window.location.pathname
-    const splitURL = pathURL.split('/')
-    const productId = splitURL[splitURL.length - 1];
-    const relatedSettings = {
-        dots: false,
-        infinite: false,
-        speed: 500,
-        slidesToShow: relatedProductSlidesToShow,
-        slidesToScroll: 1,
-        arrows: true,
-        responsive: [
-            {
-                breakpoint: 1024,
-                settings: {
-                    slidesToShow: relatedProductSlidesToShow,
-                    slidesToScroll: 1,
-                    arrows: true,
-                },
-            },
-            {
-                breakpoint: 600,
-                settings: {
-                    slidesToShow: Math.min(relatedProductSlidesToShow?.length, 2),
-                    slidesToScroll: 1,
-                    arrows: false,
-                },
-            },
-            {
-                breakpoint: 480,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1,
-                    arrows: false,
-                },
-            },
-        ],
-    };
-
     useEffect(() => {
         setLoading(true);
         window.scrollTo(0, 0);
         if (productId) {
             fetchData();
         }
-    }, []);
-    useEffect(() => {
-        if (location.state?.id) {
-            setLoading(true)
-            window.scrollTo(0, 0);
-            getProductsDetails(location.state?.id)
-        }
-    }, [location.state]);
+    }, [productId]);
 
 
 
@@ -223,23 +125,6 @@ function ProductDetails() {
         fetchAttributeData();
     }, [productsVariants])
 
-    useEffect(() => {
-        setCategoryName(getCategoryNameById(productData?.category_id, categoryList));
-    }, [productData])
-    const getCategoryNameById = (categoryId, categoryList) => {
-        for (const category of categoryList) {
-            if (category.id === categoryId) {
-                return category.name;
-            }
-            if (category.children && category.children.length > 0) {
-                const childCategoryName = getCategoryNameById(categoryId, category.children);
-                if (childCategoryName) {
-                    return childCategoryName;
-                }
-            }
-        }
-        return null;
-    };
     async function getAttributes(id) {
         try {
             const resp = await AtrributeServices.getAttributeById(id);
@@ -253,13 +138,8 @@ function ProductDetails() {
 
 
     function getProductsDetails(id) {
-        setRelatedProductLoader(true)
-
         ProductServices.getProductById(id).then((resp) => {
             if (resp?.status_code === 200) {
-                dispatch(setProductDetails({
-                    ...resp.data
-                }))
                 if (resp?.data?.images.length > 0) {
                     setSelectedImage(resp?.data?.images[0]?.name)
 
@@ -267,7 +147,6 @@ function ProductDetails() {
                     setSelectedImage("https://backend.i-healthcare.ca/uploads/template_images/2024/01/laravel-c136ade819e33b5afcda41d1271d247c.webp")
                 }
                 setProductData(resp?.data)
-                setRelatedProduct(resp?.data.relatedProducts)
 
                 if (resp?.data?.variants) {
                     let variantsData = JSON.parse(resp?.data?.variants)
@@ -286,29 +165,8 @@ function ProductDetails() {
                     setProductsVariants(resp?.data?.variants ? variantsData : []);
                     setAttributes(JSON.parse(resp?.data?.variants_array))
                 }
-                // let tagsArray = [];
-                // console.log("tags", resp?.data?.tags)
-                // if (resp?.data?.tags) {
-                //     try {
-                //         tagsArray = JSON.parse(resp?.data?.tags);
-                //     } catch (error) {
-                //         tagsArray = resp?.data?.tags?.split(',');
-                //     }
-                // }
-
-                // const orderedTags = [];
-
-                // if (tagsArray) {
-                //     tagsArray.forEach(tag => {
-                //         orderedTags.push(tag?.name.trim());
-                //     });
-                // }
-
-                setTag(resp?.data?.tags);
-
                 const timers = setTimeout(() => {
                     setLoading(false)
-                    setRelatedProductLoader(false)
 
                 }, 500)
                 return () => clearTimeout(timers);
@@ -328,12 +186,7 @@ function ProductDetails() {
         }
     };
     const handleThumbnailClick = (imagePath) => {
-        setSlideDirection(selectedImage < imagePath ? 'right' : 'left');
         setSelectedImage(imagePath);
-    };
-
-    const handleTabClick = (tab) => {
-        setSelectedTab(tab);
     };
 
     const truncateString = (str, maxLength) => {
@@ -571,51 +424,6 @@ function ProductDetails() {
 
 
 
-    const relatedAddToCart = (event, productItem) => {
-        event.stopPropagation();
-        const existingCartItem = cartItems.find(item => item.id === productItem.id);
-        let message = truncateString(productItem?.name, 60)
-        if (existingCartItem) {
-            const updatedCartItems = cartItems.map(item => {
-                if (item.id === productItem.id) {
-                    return {
-                        ...item,
-                        purchaseQty: 1 + item?.purchaseQty,
-                        totalPrice: (1 + item?.purchaseQty) * Number(getEffectivePrice(productItem?.sell_price, productItem?.price)),
-                        price: getEffectivePrice(productItem?.sell_price, productItem?.price),
-                        sku: productItem.sku,
-                    };
-                } else {
-                    return item;
-                }
-            });
-            dispatch(updateCartItems(updatedCartItems));
-            notifySuccess(`${message} already added in the cart!`);
-        } else {
-            let cartObj = {
-                id: productItem.id,
-                name: productItem.name,
-                image: productItem.images,
-                description: productItem.description,
-                price: getEffectivePrice(productItem?.sell_price, productItem?.price),
-                sku: productItem.sku,
-                purchaseQty: 1,
-                totalPrice: 1 * Number(getEffectivePrice(productItem?.sell_price, productItem?.price)),
-                is_tax_apply: productItem?.is_tax_apply
-            };
-            notifySuccess(`${message} added to the cart!`);
-            dispatch(addtoCartItems(cartObj));
-        }
-    }
-    const getDetails = (data) => {
-        console.log(data);
-        navigate(`/products-details/${data}`, {
-            state: {
-                id: data
-            }
-        })
-    }
-
     const handleShow = () => {
         setShow(true);
     };
@@ -639,43 +447,9 @@ function ProductDetails() {
                 <Modal.Body className={"productImageModal"}>{renderModelSlider()}</Modal.Body>
             </Modal>
             <MetaTitle pageTitle={productData?.name} />
-            {productData && (
-                <div className="" style={{ backgroundColor: '#F8F8F8' }}>
-                    <div className="container">
-                        <div className="row">
-                            <div className="col">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            )}
             <div className="container single_product_container border-bottom-0 pb-0 mt-5">
                 {productData && (
                     <div>
-                        {/* <div className="row" style={{backgroundColor:'#F8F8F8'}}>
-                            <div className="col">
-                                <div className="breadcrumbs d-flex flex-row align-items-center mt-2 mb-2">
-                                    <ul>
-                                        <li>
-                                            <a href="/Shop">Shop</a>
-                                        </li>
-                                        <li>
-                                            <a href={`/shop?name=brand&id=${productData.brand_id}`}>
-                                                <i className="fa fa-angle-right" aria-hidden="true"></i>
-                                                {productData?.brand}
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href={`/products-details/${productData?.id}`}>
-                                                <i className="fa fa-angle-right" aria-hidden="true"></i>
-                                                {truncateString(productData?.name, 70)}
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div> */}
-
                         <div className="row ">
                             <div className="col-lg-5">
                                 <div className="single_product_pics">
@@ -717,11 +491,6 @@ function ProductDetails() {
                             </div>
                             <div className="col-lg-7 mt-4">
                                 <div className="product_details mt-4 ml-lg-5 mr-lg-5 ml-sm-1 mr-sm-1">
-                                    <div className="mb-2 ">
-                                        <a className="entry-product-categories" href={`/shop?name=category&id=${productData.category?.id}`}>
-                                            {productData?.category?.name}
-                                        </a>
-                                    </div>
                                     {/* <div className="product_details_title">
                                         <h3 className="product-title text-left titleColor custom-auto-height" style={{ fontSize: '25px' }}>{productData?.name}</h3>
                                     </div> */}
@@ -737,9 +506,6 @@ function ProductDetails() {
 
                                     </div>
 
-                                    {/* <div className="product_rating mt-3">
-                                    <RatingComponents rating={productData.rating} />
-                                </div> */}
                                     {productsVariants?.length > 0 && chooseVariants ? (
                                         <>
                                             <div className="mt-3 mb-3 ">
@@ -955,75 +721,6 @@ function ProductDetails() {
                     </div>
                 )}
 
-                {/* <div className="product-list-container marginTopBottom">
-                    <div className="row">
-                        <div className="col-12 col-md-12 col-lg-12">
-                            <div className="d-flex align-items-center">
-                                <div className="mr-auto">
-                                    <h5 className="bold pointer-on-hover title d-inline">Related products</h5>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div className="mt-3 recentProduct">
-
-                        {relatedProductLoader ? (
-                            <div className='d-flex justify-content-center'>
-                                <Loading loading={relatedProductLoader} />
-                            </div>
-                        ) : (
-                            relatedProduct?.length > 0 ? (
-                                <div className="" >
-                                    <Slider {...relatedSettings}>
-                                        {relatedProduct.map((item, index) => (
-                                            <div key={index} className=" product-slide" onClick={() => getDetails(item?.id)}>
-                                                <div className="product-details category-item product-card p-4 m-2">
-                                                    <p className="brandLabel sf-Regular">{item?.brand}</p>
-                                                    <h3 className="product-title secondaryColor sf-Medium font-weight-normal">{truncateString(item?.name, 70)}</h3>
-
-                                                    <div className="product_image mb-3">
-                                                        {item?.images[0]?.name ? (
-                                                            <ImageComponent src={item?.images[0]?.name} alt="products Image" />
-                                                        ) : (
-                                                            <p className="inter-medium-fonts">Image not available</p>
-                                                        )}
-                                                    </div>
-                                                    <div className="d-flex mt-2 justify-content-between">
-                                                        <div>
-                                                            {!isOnSale(item?.sell_price) && (
-                                                                <span className="normalPriceLabel sf-Regular">${item?.price}</span>
-                                                            )}
-                                                            {isOnSale(item?.sell_price) && (
-                                                                <>
-                                                                    <div className="priceLabel sf-Bold">${item?.sell_price}</div>
-                                                                    <span className="actualPrice sf-Regular">${item?.price}</span>
-                                                                </>
-                                                            )}
-                                                        </div>
-                                                        {Number(item?.quantity) === 0 &&
-                                                            <div className="out-of-stock"> Out of Stock </div>}
-                                                        {Number(item?.quantity) !== 0 &&
-                                                            <div>
-                                                                <span className="circle" onClick={(event) => relatedAddToCart(event, item)}>
-                                                                    <i className="fas fa-shopping-bag mt-2"></i>
-                                                                </span>
-                                                            </div>}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </Slider>
-                                </div>
-                            ) : (
-                                <div className='d-flex justify-content-center'>
-                                    <h4 className='text-center inter-medium-fonts'>No products available</h4>
-                                </div>
-                            )
-                        )}
-                    </div>
-                </div> */}
             </div>
 
         </>
