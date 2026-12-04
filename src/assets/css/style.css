@@ -954,11 +954,11 @@ section {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  /*position: absolute;*/
-  /*top: 15px;*/
-  /* right: 65px; */
-  margin-left: 9px;
-  margin-top: -9px;
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  /*margin-left: 9px;/*
+  /*margin-top: -9px;*/
   width: 20px;
   height: 20px;
   border-radius: 50%;

@@ -634,7 +634,7 @@ function ProductDetails() {
                                         <div className="row mb-3">
                                             <div className="col-12 col-md-7 col-lg-8 mb-3">
                                                 <div className="quantity d-flex align-items-center mt-3 mt-sm-0">
-                                                    <span className="mr-2">Quantity:</span>
+                                                    <span style={{ marginRight: '12px' }}>Quantity:</span>
                                                     <div className="quantity_selector d-flex align-items-center">
                                                         <span
                                                             className={productData?.quantity > 1 ? "minus" : "minus disabled"}
@@ -652,10 +652,10 @@ function ProductDetails() {
                                                             <i className="fa fa-plus" aria-hidden="true"></i>
                                                         </span>
                                                     </div>
-                                                    <p className="m-0 pl-3 d-flex align-items-center">
-                                                        <FontAwesomeIcon icon={faCircleCheck} fontSize={20} className="mr-1 qtyCheckButton" />
-                                                        <span>{productData?.quantity} in Stock</span>
-                                                    </p>
+                                                        <p className="m-0 d-flex align-items-center" style={{ paddingLeft: '20px', gap: '8px' }}>
+                                                            <FontAwesomeIcon icon={faCircleCheck} fontSize={20} className="qtyCheckButton" />
+                                                            <span>{productData?.quantity} in Stock</span>
+                                                        </p>
                                                 </div>
                                             </div>
                                             <div className="col-12 col-md-5 col-lg-4 mt-3 mb-3 mt-md-0">

@@ -6,8 +6,8 @@ import { Link } from 'react-router-dom';
 const Download = () => (
     <div className='d-flex mt-1 p-4 align-items-center secondaryBG' style={{borderRadius:10}}>
         <FontAwesomeIcon icon={faExclamationCircle} size="lg" className="text-white"  />
-        <p className="mb-0 text-white ml-3"> No downloads available yet.</p>
-        <b className='ml-auto'><Link className='text-white' to="#">Browse products</Link></b>
+        <p className="mb-0 text-white" style={{ marginLeft: '12px' }}>No downloads available yet.</p>
+        <b className='ml-auto' style={{ marginLeft: 'auto' }}><Link className='text-white' to="#">Browse products</Link></b>
     </div>
 );
 

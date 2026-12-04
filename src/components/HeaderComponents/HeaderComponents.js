@@ -66,16 +66,16 @@ function Header() {
           zIndex: 200
         }}
       >
-      <div className="icons-container" style={{ display: 'flex', alignItems: 'center', gap: 20, marginLeft: 0 }}>
+      <div className="icons-container" style={{ display: 'flex', alignItems: 'center', gap: 32, marginLeft: 0 }}>
         <div
           className="icon"
-          style={{ display: 'inline-grid', background: 'transparent', cursor: 'pointer' }}
+          style={{ position: 'relative', display: 'flex', alignItems: 'center', background: 'transparent', cursor: 'pointer' }}
           onClick={() => navigate('/cart')}
         >
           <ImageComponent
             src={cartsIcon}
             alt="Cart"
-            classAtribute={`fs-6 ${cartItems.length > 0 ? '' : 'cartsHeight'}`}
+            classAtribute="fs-6 cartsHeight"
           />
           {cartItems.length > 0 && (
             <span id="checkout_items" className="checkout_items">
@@ -97,7 +97,7 @@ function Header() {
               style={{
                 position: 'absolute',
                 right: 0,
-                top: 'calc(100% + 8px)',
+                top: 'calc(100% + 18px)',
                 zIndex: 201,
                 backgroundColor: '#fff',
                 width: 190,
@@ -117,8 +117,8 @@ function Header() {
                 </Link>
               ) : (
                 <>
-                  {AuthData ? <Link to="/my-account" style={{ display: 'block', padding: '10px 12px', whiteSpace: 'nowrap' }}>My Account</Link> : <span className="disabled-link">My Account</span>}
-                  <button type="button" onClick={logout} style={{ display: 'block', padding: '10px 12px', whiteSpace: 'nowrap' }}>
+                  {AuthData ? <Link to="/my-account" className="btn btn-link d-block w-100 text-start text-decoration-none" style={{ padding: '10px 12px', whiteSpace: 'nowrap' }}>My Account</Link> : <span className="disabled-link d-block" style={{ padding: '10px 12px', whiteSpace: 'nowrap', cursor: 'not-allowed' }}>My Account</span>}
+                  <button type="button" onClick={logout} className="btn btn-link d-block w-100 text-start text-decoration-none" style={{ padding: '10px 12px', whiteSpace: 'nowrap' }}>
                     Logout
                   </button>
                 </>

@@ -10,6 +10,7 @@ import SpinnerLoading from '../../components/SpinnerComponents/SpinnerLoader';
 import Loading from '../../components/LoadingComponents/LoadingComponents';
 import Header from "../../components/HeaderComponents/HeaderComponents";
 import ButtonComponent from '../../components/ButtonComponents/ButtonComponents';
+import MetaTitle from '../../components/HelmetComponent/MetaTitle';
 
 const LoginScreen = ({ onLogin }) => {
   const navigate = useNavigate();
@@ -99,7 +100,7 @@ const LoginScreen = ({ onLogin }) => {
       try {
         AuthServices.customerLogin(formData).then((resp) => {
           if (resp?.status_code === 200) {
-            notifySuccess(`You have Success fully Login`);
+            notifySuccess(`You have successfully logged in`);
             const cookieTimeOut = 1000;
             console.log(resp)
             dispatch(setUserData({
@@ -226,7 +227,7 @@ const LoginScreen = ({ onLogin }) => {
     dispatch(setGuestUser({
       ...guesData
     }))
-    notifySuccess(`Guset User Login Suceefully`);
+    notifySuccess('Continuing as a guest');
     console.log("Dispatch Successfully")
     const timers = setTimeout(() => {
       navigate('/checkout');
@@ -238,7 +239,7 @@ const LoginScreen = ({ onLogin }) => {
     return uniqueId;
   }
   if (loading) {
-    return <SpinnerLoading loading={loading} />
+    return <><MetaTitle pageTitle="Login / Sign Up" /><SpinnerLoading loading={loading} /></>
   }
 
     const guestStyles = {
@@ -248,6 +249,7 @@ const LoginScreen = ({ onLogin }) => {
 
   return (
     <>
+      <MetaTitle pageTitle="Login / Sign Up" />
       <Header/>
       <Toast />
       <React.Fragment>
@@ -406,11 +408,11 @@ const LoginScreen = ({ onLogin }) => {
                                     <hr />
                                   </div>
                                   <div className="form-outline mb-2 ">
-                                    <p className='read-more pointer-on-hover' onClick={() => navigate('/forgot-password')}>Forgot Password</p>
+                                    <p className='read-more pointer-on-hover' onClick={() => navigate('/forgot-password')}>Forgot Password?</p>
                                   </div>
                                     {userGuestOrNot === false && <div className='mt-5'>
                                     <div className='mt-5 d-flex align-items-center'>
-                                      <span className='mr-2'><i className="fa fa-shopping-cart"></i></span>
+                                      <span style={{ marginRight: '10px' }}><i className="fa fa-shopping-cart"></i></span>
                                       <h5 className='mb-0 bold pointer-on-hover title d-inline'>Guest Checkout</h5>
                                     </div>
                                     <div className='mt-3 text-left'>

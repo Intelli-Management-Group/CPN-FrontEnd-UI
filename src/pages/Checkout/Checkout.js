@@ -750,9 +750,9 @@ const CheckoutPage = () => {
                 console.log('Success:', data);
                 setShowCouponInput(false)
                 manageCoupon(data)
-                notifySuccess(`Your Coupon "${couponCode}" apply successfull`);
+                notifySuccess(`Your Coupon "${couponCode}" was applied successfully.`);
             } else {
-                notifyError(`Your Coupon "${couponCode}" is not apply`);
+                notifyError(`Your coupon "${couponCode}" is not valid.`);
             }
         } catch (error) {
             console.error('Error:', error);
@@ -957,15 +957,15 @@ const CheckoutPage = () => {
                                 </div>
                             }
                             <div className='text-left checkout-form-login-toggle mt-1 mb-1'>
-                                Have a coupon? ?
-                                <Link to={"#"} className={`ml-1`} onClick={handleCouponClick}>
+                                Have a coupon?
+                                <Link to={"#"} className={`ml-1`} style={{ marginLeft: '6px' }} onClick={handleCouponClick}>
                                     Click here to enter your code
                                 </Link>
                                 {showCouponInput && (
                                     <div className="coupon-section mt-5 mb-5">
                                         {!isApplyCoupon?.couponCode ? (
-                                            <div className="d-flex justify-content-left ">
-                                                <div className=''>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                                <div style={{ width: '300px' }}>
                                                     <InputComponent
                                                         type="text"
                                                         id="coupon"
@@ -1144,7 +1144,7 @@ const CheckoutPage = () => {
                                                 checked={isChecked}
                                                 onChange={handleCheckboxChange}
                                             />
-                                            <span className="ml-2">Billing address is the same as Shipping address.</span>
+                                            <span style={{ marginLeft: '8px' }}>Billing address is the same as Shipping address.</span>
                                         </label>
                                     </div>
                                     {!isChecked ? (
@@ -1731,7 +1731,7 @@ const CheckoutPage = () => {
                                             onChange={handleCheckboxChange}
                                             style={{ width: '20px', height: '20px' }}
                                         />
-                                        <span className="ml-2">I have read and agree to the website.</span>
+                                        <span className="ml-2" style={{ marginLeft: '8px' }}>I have read and agree to the website.</span>
                                     </label>
                                 </div>
                             </div>
@@ -1760,8 +1760,7 @@ const CheckoutPage = () => {
                                                 <div className="col-md-7 mt-2 mb-2">
                                                     <div className="text-left text-sm-centerd fs-6">
                                                         {truncateString(item?.name, 35)}
-                                                        <FontAwesomeIcon icon={faTimes} fontSize={16} className="ml-2 mr-2" />
-                                                        <span className='fs-6 font-bold'>{item?.purchaseQty}</span>
+                                                        <span className='fs-6 font-bold'> × {item?.purchaseQty}</span>
                                                     </div>
                                                 </div>
                                                 <div className="col-md-2 mt-2 mb-2">

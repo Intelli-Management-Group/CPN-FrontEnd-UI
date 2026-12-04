@@ -13,6 +13,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCheck, faXmark } from '@fortawesome/free-solid-svg-icons';
 import ConfirmationModal from '../../components/ConfirmationModalComponents/ConfirmationModal';
 import Header from "../../components/HeaderComponents/HeaderComponents";
+import MetaTitle from '../../components/HelmetComponent/MetaTitle';
 
 const CartPage = () => {
     const navigate = useNavigate();
@@ -60,7 +61,7 @@ const CartPage = () => {
     const removeProduct = (index) => {
         const updatedCartItemsList = [...cartItems];
         let message = truncateString(updatedCartItemsList[index]?.name, 60)
-        notifySuccess(`${message} successfully remove to the cart!`);
+        notifySuccess(`${message} successfully removed from the cart!`);
         updatedCartItemsList.splice(index, 1)
         dispatch(updateCartItems(updatedCartItemsList));
         const totalPrice = updatedCartItemsList.reduce((sum, item) => sum + item.totalPrice, 0);
@@ -242,10 +243,11 @@ const CartPage = () => {
     }, [subtotal])
 
     if (loading) {
-        return <SpinnerLoading loading={loading} />
+        return <><MetaTitle pageTitle="Shopping Cart" /><SpinnerLoading loading={loading} /></>
     }
     return (
         <>
+            <MetaTitle pageTitle="Shopping Cart" />
             <Header></Header>
             <div className="container mt-5">
                 {/* <Toast /> */}
@@ -395,13 +397,13 @@ const CartPage = () => {
                                         </div>
                                     ))}
                                 </div>
-                                {/* For mobile Devicea */}
+                                {/* For mobile Devices */}
                                 <div className="container mt-5 mb-5">
-                                    <div className="d-flex flex-column flex-md-row align-items-center">
+                                    <div className="d-flex flex-column flex-md-row align-items-center" style={{ columnGap: 32, rowGap: 12 }}>
                                         <div className="text-left mb-3 mb-md-0 w-auto">
                                             <ButtonComponent cssClass="shopping-btn w-max-content" onClick={handleNavigation} label="Continue Shopping" />                                    </div>
-                                        <div className="ml-md-5 align-items-center">
-                                            <p className="mb-0 d-flex align-items-center clearCarts pointer-on-hover" onClick={handleShowModal}>
+                                        <div className="align-items-center">
+                                            <p className="mb-0 d-flex align-items-center clearCarts pointer-on-hover" style={{ gap: '8px' }} onClick={handleShowModal}>
                                                 <FontAwesomeIcon icon={faXmark} fontSize={23} className="mr-2" /> Clear shopping cart
                                             </p>
                                         </div>
